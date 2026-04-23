@@ -1,0 +1,32 @@
+name: DevStack CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # Step 3: Install backend dependencies
+      - name: Install Dependencies
+        working-directory: ./backend
+        run: npm install
+
+      # Step 4: Run basic test (or just check server starts)
+      - name: Check Node App
+        working-directory: ./backend
+        run: node -v && npm -v
